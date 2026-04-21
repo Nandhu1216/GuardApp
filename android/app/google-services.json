@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "601631767925",
+    "project_id": "patrolsense-ee143",
+    "storage_bucket": "patrolsense-ee143.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601631767925:android:bbebb33a6e7224b411273c",
+        "android_client_info": {
+          "package_name": "com.guardapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkHK7Z5wRxXPjsAwe_ke24tTAKVbJsFls"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:601631767925:android:453550d153607bf911273c",
+        "android_client_info": {
+          "package_name": "com.patrolsense.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCkHK7Z5wRxXPjsAwe_ke24tTAKVbJsFls"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
