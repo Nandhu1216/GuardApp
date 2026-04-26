@@ -1,7 +1,7 @@
 import Geolocation from "react-native-geolocation-service";
 import { playAlarm, stopAlarm } from "./alarm";
 import { verifyFingerprint } from "./biometric";
-
+import { showDangerNotification } from "./notification";
 let watchId = null;
 
 let routes = [];
@@ -315,21 +315,39 @@ const triggerAlert = async (message) => {
   let mapLink = "Location unavailable";
 
   if (lastLocation) {
-    mapLink = `https://maps.google.com/?q=${lastLocation.latitude},${lastLocation.longitude}`;
+    mapLink =
+      `https://www.google.com/maps/search/?api=1&query=${lastLocation.latitude},${lastLocation.longitude}`;
   }
 
   console.log("🚨 ALERT:", message);
   console.log("📍", mapLink);
 
-  await fetch("https://patrolsense-backend.onrender.com/api/alerts", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      guardId,
-      message,
-      mapLink
-    })
-  });
+  // 🔔 SHOW LOCK SCREEN NOTIFICATION
+  showDangerNotification(mapLink);
+
+  try {
+
+    await fetch(
+      "https://patrolsense-backend.onrender.com/api/alerts",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          guardId,
+          message,
+          mapLink
+        })
+      }
+    );
+
+    console.log("✅ ALERT SENT");
+
+  } catch (err) {
+    console.log("❌ ALERT ERROR:", err);
+  }
+
 };
 
 // 📡 REPORT
